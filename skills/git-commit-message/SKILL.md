@@ -191,3 +191,38 @@ A Git branch cannot reuse the canonical commit title literally because Git ref n
 	- `#dev Simplify local proxy startup workflow for dictation debugging [Project D]`
 
 If you are unsure which tag to use in a project that lacks stricter local rules, reuse the closest tag from the list above. In all cases, keep the project/app suffix at the very end of each subject line.
+
+## Bootstrap VS Code Copilot commit-message instructions
+
+**Trigger**: the user asks to use these instructions when clicking "Generate Commit Message" in VS Code, or says "bootstrap the VS Code commit message instructions" / "set up commit message instructions for VS Code".
+
+**Procedure**:
+
+1. **Ask scope** (if not already specified): workspace (default) or user profile.
+   - Workspace: file lives in the repo, setting goes in `.vscode/settings.json`.
+   - User profile: file lives in the user's home directory, setting goes in the user-level `settings.json`.
+
+2. **Create the instructions file** with the full convention body from this skill (everything from "General rules" through the end of "Examples", including all sub-sections). No YAML frontmatter — it is a plain Markdown file referenced by the setting.
+   - Workspace path: `.github/copilot-commit-message-instructions.md`
+   - User profile path: `~/.github/copilot-commit-message-instructions.md`
+
+3. **Add the VS Code setting** pointing the commit button at that file:
+   - Workspace (`.vscode/settings.json`):
+     ```json
+     {
+       "github.copilot.chat.commitMessageGeneration.instructions": [
+         { "file": ".github/copilot-commit-message-instructions.md" }
+       ]
+     }
+     ```
+   - User profile (user `settings.json`):
+     ```json
+     {
+       "github.copilot.chat.commitMessageGeneration.instructions": [
+         { "file": "~/.github/copilot-commit-message-instructions.md" }
+       ]
+     }
+     ```
+   - If the settings file already exists, merge the key without overwriting other settings. If the `instructions` array already has entries, append to it rather than replacing.
+
+4. **Confirm** to the user: the file was created, the setting was added, and the "Generate Commit Message" button will now use these instructions.
